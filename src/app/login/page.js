@@ -1,78 +1,75 @@
-'use client';
+"use client";
+import { useState } from "react";
+import { useRouter } from "next/navigation";
+import { useAuth } from "../../context/AuthContext";
 
-import { useState } from 'react';
-import { useRouter } from 'next/navigation';
-import Cookies from 'js-cookie'; // Codigo para instalar a biblioteca:   npm i js-cookie
-
-export default function Login() {
+export default function LoginPage() {
   const router = useRouter();
-  const token = "{'login':'marcio.cezar'}";
+  const { login } = useAuth();
+  const [error, setError] = useState("");
 
-  const hadleSubmit = async (e) => {
+  const handleSubmit = (e) => {
     e.preventDefault();
-    try {
-      Cookies.set('authToken', token, {
-        expires: 7,
-        secure: true,
-        sameSite: 'strict'
-      });
+    const fd = new FormData(e.currentTarget);
+    const username = fd.get("loginuser");
+    const password = fd.get("password");
+    const remember = fd.get("remember") === "on";
 
-      console.log(token);
-      router.push('/default');
-    } catch (error) {
-      console.log(error);
+    // validação simples (mock)
+    if (username === "admin" && password === "admin123") {
+      setError("");
+      login("tokenFake123", remember ? 7 : 1);
+      router.push("/default");
+    } else {
+      setError("Credenciais inválidas. Tente novamente.");
     }
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-100">
-      <div className="max-w-md w-full space-y-8 p-8 bg-white rounded-lg shadow">
-        <div>
-          <h2 className="mt-6 text-center text-3xl font-extrabold text-gray-900">
-            Login
-          </h2>
-        </div>
-        <form className="mt-8 space-y-6" onSubmit={hadleSubmit}>
-          <div className="rounded-md shadow-sm space-y-4">
-            <div>
-              <label htmlFor="loginuser" className="sr-only">Usuário</label>
-              <input
-                id="loginuser"
-                name="loginuser"
-                type="text"
-                required
-                className="appearance-none rounded relative block w-full px-3 py-2 border border-gray-300 
-                placeholder-gray-500 text-gray-900 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 
-                focus:z-10 sm:text-sm"
-                placeholder="Usuário"
-              />
-            </div>
-            <div>
-              <label htmlFor="password" className="sr-only">Senha</label>
-              <input
-                id="password"
-                name="password"
-                type="password"
-                required
-                className="appearance-none rounded relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 
-                  text-gray-900 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 focus:z-10 sm:text-sm"
-                placeholder="Senha"
-              />
-            </div>
-          </div>
+    <div className="min-h-screen grid place-items-center p-4 bg-gray-50">
+      <form
+        onSubmit={handleSubmit}
+        className="w-full max-w-sm bg-white border rounded-xl p-6 shadow-sm space-y-4"
+      >
+        <h1 className="text-2xl font-bold">Login</h1>
 
-          <div>
-            <button
-              type="submit"
-              className="group relative w-full flex justify-center py-2 px-4 border border-transparent text-sm font-medium 
-                rounded-md text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 
-                focus:ring-indigo-500"
-            >
-              Entrar
-            </button>
-          </div>
-        </form>
-      </div>
+        <div className="space-y-1">
+          <label className="text-sm text-gray-700">Usuário</label>
+          <input
+            name="loginuser"
+            placeholder="Usuário"
+            className="border p-2 w-full rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+          />
+        </div>
+
+        <div className="space-y-1">
+          <label className="text-sm text-gray-700">Senha</label>
+          <input
+            type="password"
+            name="password"
+            placeholder="Senha"
+            className="border p-2 w-full rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+          />
+        </div>
+
+        <label className="flex items-center gap-2 text-sm">
+          <input type="checkbox" name="remember" className="accent-blue-600" />
+          Lembrar-me
+        </label>
+
+        {error && (
+          <p className="text-red-600 text-sm bg-red-50 border border-red-200 rounded p-2">
+            {error}
+          </p>
+        )}
+
+        <button
+          className="bg-blue-600 hover:bg-blue-700 text-white w-full py-2 rounded-md font-medium transition"
+          type="submit"
+        >
+          Entrar
+        </button>
+      </form>
     </div>
   );
 }

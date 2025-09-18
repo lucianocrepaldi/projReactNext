@@ -1,36 +1,83 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# PWIII — Aprimoramento do Sistema de Autenticação (Next.js)
 
-## Getting Started
+Projeto desenvolvido para a atividade de PWIII, aprimorando o sistema de autenticação em **Next.js (App Router)** com **persistência**, **tema claro/escuro**, **componentização** e **página protegida**.
 
-First, run the development server:
+## 🧰 Stack
+- Next.js (App Router)
+- React (Context API)
+- Tailwind CSS (v3)
+- js-cookie
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## ✅ Funcionalidades Entregues
+- [x] **Login** com validação e mensagem de erro  
+- [x] **Lembrar-me** (persistência via cookie)  
+- [x] **Página protegida** (`/default`) com redirecionamento p/ `/login` se não autenticado  
+- [x] **Header** e **Footer** reutilizáveis  
+- [x] **Tema** claro/escuro com toggle (Context + Tailwind `darkMode: 'class'`)  
+- [x] **3 seções** na página principal (Indicadores, Recursos, Novidades)  
+- [x] **2 componentes parametrizados**: `KPIBox` (cards de indicadores) e `FeatureCard` (cards de recursos)  
+
+## 🗂️ Estrutura (resumo)
+```
+src/
+  app/
+    components/
+      Header.js
+      Footer.js
+      KPIBox.js
+      FeatureCard.js
+    default/
+      page.js        # página protegida (3 seções)
+    login/
+      page.js        # tela de login (validação + lembrar-me)
+    globals.css
+    layout.js        # Providers globais
+  context/
+    AuthContext.js   # auth + cookie
+    ThemeContext.js  # tema claro/escuro
+  hooks/
+    useAuthGuard.js  # bloqueio de rota
+tailwind.config.js
+postcss.config.js
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## ▶️ Como rodar
+```bash
+# 1) Instalar dependências
+npm install
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+# 2) Rodar em desenvolvimento
+npm run dev
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+# 3) Acessar
+http://localhost:3000
+```
 
-## Learn More
+## 🔐 Credenciais de teste
+- **Usuário:** `admin`  
+- **Senha:** `admin123`  
+> Marque “Lembrar-me” para persistir o login por mais tempo.
 
-To learn more about Next.js, take a look at the following resources:
+## 🧠 Decisões técnicas
+- **AuthContext**: gerencia `isAuth`, `login`, `logout` e lê/escreve o cookie `authToken` (via `js-cookie`).  
+- **useAuthGuard**: hook que redireciona para `/login` quando não há cookie (protege `/default`).  
+- **ThemeContext**: controla `isDark` e aplica a classe `dark` na raiz para Tailwind.  
+- **Tailwind v3**: mantido para simplicidade e compatibilidade; `darkMode: 'class'`.  
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 💡 Dicas de uso
+- Para sair do sistema: botão **Sair** no Header (remove cookie e volta ao `/login`).  
+- Alternância de tema: botão **Tema** no Header.  
+- Os componentes parametrizados (`KPIBox`, `FeatureCard`) aceitam `props` e podem ser reutilizados em outras páginas.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## 📌 Mapeamento com a rubrica do professor
+- Autenticação com validação + mensagem de erro ✅  
+- Persistência (lembrar-me) ✅  
+- Componentes reutilizáveis (Header, Footer, KPIBox, FeatureCard) ✅  
+- Hooks/Context (AuthContext, ThemeContext, useAuthGuard) ✅  
+- Tema claro/escuro com Tailwind ✅  
+- Página principal com **3 seções** e uso de **2 componentes parametrizados** ✅
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 🚀 Próximos passos (opcional)
+- Integrar login real com API/DB.  
+- Salvar preferência de tema no localStorage.  
+- Add `app/loading.js` para feedback de carregamento durante transições.
